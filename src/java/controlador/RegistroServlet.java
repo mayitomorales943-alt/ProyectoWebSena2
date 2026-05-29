@@ -8,8 +8,8 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
 // Importamos nuestra clase entidad y la utilidad de Hibernate.
-// Antes aquí importábamos java.sql.Connection y java.sql.PreparedStatement
-// porque usábamos JDBC puro. Con Hibernate ya no necesitamos nada de eso.
+// Antes aquí importábamos los anteriores archivos 
+// porque usábamos JDBC. Pero ahora con Hibernate ya no necesitamos nada de eso.
 import modelo.Usuario;
 import util.HibernateUtil;
 import org.hibernate.Session;
@@ -18,13 +18,10 @@ import java.net.URLEncoder;
 
 /**
  * Servlet encargado de registrar nuevos usuarios en la base de datos.
- * 
- * Recibe los datos del formulario de registro (nombre, correo, contraseña)
- * desde el index.html y los guarda en la tabla "usuarios" de MySQL
- * usando Hibernate en vez de sentencias SQL manuales.
- * 
- * La URL "/RegistroServlet" es la que se configura en el atributo "action"
- * del formulario HTML.
+ 
+ Recibe los datos del formulario de registro (nombre, correo, contraseña) desde el index.html y los guarda en la tabla "usuarios" de MySQL usando Hibernate en vez de sentencias SQL manuales.
+ 
+ La URL "/RegistroServlet" es la que se configura en el atributo "action" del formulario HTML.
  */
 @WebServlet(name = "RegistroServlet", urlPatterns = {"/RegistroServlet"})
 public class RegistroServlet extends HttpServlet {
@@ -40,7 +37,7 @@ public class RegistroServlet extends HttpServlet {
         String correo = request.getParameter("correo");
         String password = request.getParameter("password"); 
         
-        // --- VALIDACIONES DEL LADO DEL SERVIDOR ---
+        
         // Validar nombre (no vacío, min 3 letras, solo letras y espacios)
         if (nombre == null || nombre.trim().isEmpty() || nombre.length() < 3) {
             response.sendRedirect("index.html?errorReg=El nombre debe tener al menos 3 caracteres.");
@@ -62,18 +59,14 @@ public class RegistroServlet extends HttpServlet {
             response.sendRedirect("index.html?errorReg=" + URLEncoder.encode("La contraseña debe tener mínimo 6 caracteres.", "UTF-8"));
             return;
         }
-        // --- FIN DE VALIDACIONES ---
+        
 
-        // Creamos un objeto Usuario con los datos del formulario.
-        // Esto es lo bonito de Hibernate: trabajamos con objetos Java
-        // en lugar de armar cadenas SQL como hacíamos antes con:
-        // "INSERT INTO usuarios (nombre, correo, password) VALUES (?, ?, ?)"
+        
+        // Trabajamos con objetos Java
+        // en lugar de armar cadenas SQL como hacíamos antes 
         Usuario usuario = new Usuario(nombre, correo, password);
         
-        // Declaramos la sesión y la transacción fuera del try para poder
-        // cerrarlas en el finally. Esto me costó entenderlo al inicio,
-        // pero es una buena práctica para evitar que las conexiones queden
-        // abiertas si algo falla.
+        // Declaramos la sesión y la transacción fuera del try para poder cerrarlas en el finally. 
         Session session = null;
         Transaction tx = null;
         
@@ -86,8 +79,6 @@ public class RegistroServlet extends HttpServlet {
             tx = session.beginTransaction();
             
             // ¡Esta línea reemplaza TODO el código de PreparedStatement!
-            // session.save() toma el objeto Usuario y genera internamente
-            // el INSERT INTO con todos sus campos. Muy práctico.
             session.save(usuario);
             
             // Confirmamos la transacción. Aquí es cuando realmente se ejecuta
@@ -103,8 +94,7 @@ public class RegistroServlet extends HttpServlet {
             }
             System.err.println("Error al insertar con Hibernate: " + e.getMessage());
         } finally {
-            // SIEMPRE cerramos la sesión para liberar recursos.
-            // Esto es equivalente al con.close() que hacíamos antes.
+            // erramos la sesión para liberar recursos.
             if (session != null) {
                 session.close();
             }

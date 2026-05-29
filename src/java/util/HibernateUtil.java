@@ -4,8 +4,6 @@ import org.hibernate.SessionFactory;
 import org.hibernate.cfg.Configuration;
 
 /**
- * Clase de utilidad para manejar la conexión de Hibernate.
- * 
  * Antes usábamos la clase Conexion.java con DriverManager para conectarnos
  * a MySQL manualmente. Ahora con Hibernate, esta clase reemplaza toda esa
  * lógica. Lo que hace es crear un "SessionFactory" que es como una fábrica

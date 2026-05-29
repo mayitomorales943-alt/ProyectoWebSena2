@@ -4,7 +4,6 @@
         "http://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
 
 <!--
-    Archivo de configuración principal de Hibernate.
     Este archivo reemplaza la vieja clase Conexion.java que usábamos antes
     para conectarnos a MySQL con JDBC. Aquí se definen los datos de conexión,
     el dialecto SQL y las clases que representan tablas de la BD.
@@ -19,8 +18,8 @@
 <hibernate-configuration>
     <session-factory>
         
-        <!-- CONFIGURACIÓN DE CONEXIÓN A MYSQL -->
-        <!-- Estos datos son los mismos que teníamos en la clase Conexion.java,
+       
+        <!--Estos datos son los mismos que teníamos en la clase Conexion.java,
              solo que ahora Hibernate los lee desde aquí. -->
         
         <!-- Driver de MySQL: Es el "traductor" que permite que Java hable con MySQL -->
@@ -39,7 +38,6 @@
              MySQL5Dialect genera sentencias compatibles con MySQL 5.x en adelante. -->
         <property name="hibernate.dialect">org.hibernate.dialect.MySQL5Dialect</property>
 
-        <!-- OPCIONES DE DEPURACIÓN -->
         <!-- show_sql=true hace que Hibernate imprima en la consola de NetBeans
              cada sentencia SQL que genera por debajo. Esto es MUY útil para
              verificar que los INSERT, SELECT y UPDATE se estén ejecutando bien.

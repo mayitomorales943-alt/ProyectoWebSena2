@@ -17,14 +17,7 @@ import java.net.URLEncoder;
  * Servlet encargado de actualizar los datos de un usuario existente.
  * 
  * Este servlet es parte del CRUD (Create, Read, Update, Delete).
- * Recibe un ID de usuario desde el formulario del dashboard y modifica
- * su nombre y correo en la base de datos MySQL usando Hibernate.
- * 
- * Lo interesante de este servlet es que Hibernate primero busca el usuario
- * por su ID con session.get(), luego le cambiamos los datos con los setters,
- * y al hacer session.update() + commit, Hibernate automáticamente genera
- * el UPDATE SQL correspondiente. Ya no necesitamos escribir a mano:
- * "UPDATE usuarios SET nombre = ?, correo = ? WHERE id = ?"
+ * Recibe un ID de usuario desde el formulario del dashboard y modifica su nombre y correo en la base de datos MySQL usando Hibernate.
  */
 @WebServlet(name = "ActualizarServlet", urlPatterns = {"/ActualizarServlet"})
 public class ActualizarServlet extends HttpServlet {
@@ -39,7 +32,7 @@ public class ActualizarServlet extends HttpServlet {
         String nombre = request.getParameter("nombre");
         String correo = request.getParameter("correo");
         
-        // --- VALIDACIONES DEL LADO DEL SERVIDOR ---
+        // VALIDACIONES 
         if (nombre == null || nombre.trim().isEmpty() || nombre.length() < 3) {
             response.sendRedirect("dashboard.html?errorUpd=" + URLEncoder.encode("El nombre debe tener al menos 3 caracteres.", "UTF-8"));
             return;
@@ -52,7 +45,7 @@ public class ActualizarServlet extends HttpServlet {
             response.sendRedirect("dashboard.html?errorUpd=" + URLEncoder.encode("Formato de correo inválido.", "UTF-8"));
             return;
         }
-        // --- FIN DE VALIDACIONES ---
+        // FIN DE LAS VALIDACIONES
         
         try {
             // Convertimos el ID de String a int. Si el usuario escribió letras
@@ -67,7 +60,7 @@ public class ActualizarServlet extends HttpServlet {
                 
                 // Abrimos la transacción porque vamos a MODIFICAR datos.
                 // Las consultas de solo lectura (como el login) no necesitan transacción,
-                // pero las operaciones de escritura (insert, update, delete) sí la necesitan.
+                // pero las operaciones de escritura (insert, update, delete) sí las necesitan.
                 tx = session.beginTransaction();
                 
                 // session.get() busca un registro por su llave primaria (ID).

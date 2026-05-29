@@ -40,10 +40,6 @@ public class LoginServlet extends HttpServlet {
             // Abrimos la sesión de Hibernate para poder hacer la consulta
             session = HibernateUtil.getSessionFactory().openSession();
             
-            // ---- AQUÍ ESTÁ LA DIFERENCIA CLAVE CON JDBC ----
-            // Antes en JDBC escribíamos:
-            //   "SELECT * FROM usuarios WHERE correo = ? AND password = ?"
-            // 
             // Con Hibernate usamos HQL (Hibernate Query Language). La diferencia
             // es que en HQL NO escribimos el nombre de la tabla ("usuarios"),
             // sino el nombre de la CLASE Java ("Usuario"). Y en vez de usar

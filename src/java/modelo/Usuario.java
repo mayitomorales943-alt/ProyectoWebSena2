@@ -10,9 +10,9 @@ import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.Table;
 
-// @Entity le dice a Hibernate: "Oye, esta clase representa una tabla en la base de datos"
+// @Entity le dice a Hibernate esta clase representa una tabla en la base de datos
 // @Table especifica el nombre exacto de la tabla en MySQL. Si no se pone, Hibernate
-// asumiría que la tabla se llama igual que la clase ("Usuario"), pero la mía se llama "usuarios".
+//asumiría que la tabla se llama igual que la clase ("Usuario"), pero la mía se llama "usuarios".
 @Entity
 @Table(name = "usuarios")
 public class Usuario {
