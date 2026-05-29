@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-configuration PUBLIC
+        "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+        "http://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+
+<!--
+    Archivo de configuración principal de Hibernate.
+    Este archivo reemplaza la vieja clase Conexion.java que usábamos antes
+    para conectarnos a MySQL con JDBC. Aquí se definen los datos de conexión,
+    el dialecto SQL y las clases que representan tablas de la BD.
+    
+    La ubicación de este archivo es importante: DEBE estar en la raíz
+    de "Source Packages" (src/java/) para que Hibernate lo encuentre
+    automáticamente al hacer Configuration().configure().
+    
+    Al principio me dio muchos errores porque lo había puesto en otra carpeta
+    y Hibernate no lo encontraba.
+-->
+<hibernate-configuration>
+    <session-factory>
+        
+        <!-- CONFIGURACIÓN DE CONEXIÓN A MYSQL -->
+        <!-- Estos datos son los mismos que teníamos en la clase Conexion.java,
+             solo que ahora Hibernate los lee desde aquí. -->
+        
+        <!-- Driver de MySQL: Es el "traductor" que permite que Java hable con MySQL -->
+        <property name="hibernate.connection.driver_class">com.mysql.cj.jdbc.Driver</property>
+        
+        <!-- URL de la base de datos: localhost (mi computador), puerto 3306 (el de MySQL),
+             y "proyecto_sena" es el nombre de mi base de datos en phpMyAdmin.
+             useSSL=false evita un warning de seguridad en desarrollo local. -->
+        <property name="hibernate.connection.url">jdbc:mysql://localhost:3306/proyecto_sena?useSSL=false&amp;serverTimezone=UTC</property>
+        
+        <!-- Usuario y contraseña de MySQL (en XAMPP por defecto es root sin contraseña) -->
+        <property name="hibernate.connection.username">root</property>
+        <property name="hibernate.connection.password"></property>
+
+        <!-- Le dice a Hibernate qué "versión" de SQL debe generar.
+             MySQL5Dialect genera sentencias compatibles con MySQL 5.x en adelante. -->
+        <property name="hibernate.dialect">org.hibernate.dialect.MySQL5Dialect</property>
+
+        <!-- OPCIONES DE DEPURACIÓN -->
+        <!-- show_sql=true hace que Hibernate imprima en la consola de NetBeans
+             cada sentencia SQL que genera por debajo. Esto es MUY útil para
+             verificar que los INSERT, SELECT y UPDATE se estén ejecutando bien.
+             En producción se debería poner en "false" para no llenar los logs. -->
+        <property name="hibernate.show_sql">true</property>
+        <property name="hibernate.format_sql">true</property>
+        
+        <!-- MAPEO DE ENTIDADES -->
+        <!-- Aquí le decimos a Hibernate cuáles clases Java representan tablas.
+             "modelo.Usuario" hace referencia a la clase Usuario.java dentro
+             del paquete "modelo". Si tuviéramos más tablas (productos, pedidos, etc.),
+             agregaríamos más líneas <mapping> aquí. -->
+        <mapping class="modelo.Usuario"/>
+    </session-factory>
+</hibernate-configuration>

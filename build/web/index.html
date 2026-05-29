@@ -3,57 +3,199 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inicio de Sesión - Evidencia SENA</title>
+    <title>Portal de Acceso - Evidencia SENA</title>
+    <!-- Modern Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
         body {
-            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            font-family: 'Outfit', sans-serif;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
             min-height: 100vh;
             display: flex;
             align-items: center;
+            color: #333;
+        }
+        .app-title {
+            color: white;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 3rem;
+            text-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+        .card-custom {
+            border: none;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            overflow: hidden;
+        }
+        .card-custom:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
         }
         .login-header {
             background: linear-gradient(135deg, #2b5876, #4e4376);
             color: white;
+            border-bottom: none;
         }
-        .card-custom {
+        .register-header {
+            background: linear-gradient(135deg, #11998e, #38ef7d);
+            color: white;
+            border-bottom: none;
+        }
+        .form-control {
+            border-radius: 8px;
+            padding: 12px 15px;
+            border: 1px solid #e0e0e0;
+            transition: all 0.3s;
+        }
+        .form-control:focus {
+            box-shadow: 0 0 0 3px rgba(43, 88, 118, 0.2);
+            border-color: #2b5876;
+        }
+        .btn-custom {
+            border-radius: 8px;
+            padding: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+        .btn-login {
+            background: linear-gradient(135deg, #2b5876, #4e4376);
             border: none;
-            border-radius: 12px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            color: white;
+        }
+        .btn-login:hover {
+            background: linear-gradient(135deg, #4e4376, #2b5876);
+            box-shadow: 0 5px 15px rgba(78, 67, 118, 0.4);
+            color: white;
+        }
+        .btn-register {
+            background: linear-gradient(135deg, #11998e, #38ef7d);
+            border: none;
+            color: white;
+        }
+        .btn-register:hover {
+            background: linear-gradient(135deg, #38ef7d, #11998e);
+            box-shadow: 0 5px 15px rgba(56, 239, 125, 0.4);
+            color: white;
+        }
+        .floating-credit {
+            position: fixed;
+            bottom: 20px;
+            width: 100%;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
         }
     </style>
 </head>
 <body>
 
-    <div class="container">
-        <div class="row justify-content-center">
+    <div class="container py-5">
+        
+        <!-- Contenedor para Alertas de Validación -->
+        <div id="alertContainer" class="row justify-content-center mb-4">
+            <div class="col-md-11 col-lg-9"></div>
+        </div>
+        
+        <div class="row justify-content-center g-4">
+            <!-- Formulario de Iniciar Sesión -->
             <div class="col-md-5 col-lg-4">
                 <div class="card card-custom h-100">
-                    <div class="card-header login-header p-4 text-center border-0 rounded-top">
+                    <div class="card-header login-header p-4 text-center">
                         <h3 class="mb-0 fw-bold">🔒 Iniciar Sesión</h3>
+                        <p class="mb-0 mt-2 text-light opacity-75 small">Bienvenido de vuelta</p>
                     </div>
                     <div class="card-body p-4">
                         <form action="LoginServlet" method="POST">
                             <div class="mb-3">
-                                <label for="correo" class="form-label fw-semibold">Correo Electrónico:</label>
-                                <input type="email" class="form-control" id="correo" name="correo" required placeholder="ejemplo@correo.com">
+                                <label for="correo_login" class="form-label fw-semibold">Correo Electrónico:</label>
+                                <input type="email" class="form-control" id="correo_login" name="correo" required placeholder="tu@correo.com">
                             </div>
                             <div class="mb-4">
-                                <label for="password" class="form-label fw-semibold">Contraseña:</label>
-                                <input type="password" class="form-control" id="password" name="password" required placeholder="********">
+                                <label for="password_login" class="form-label fw-semibold">Contraseña:</label>
+                                <input type="password" class="form-control" id="password_login" name="password" required placeholder="••••••••">
                             </div>
-                            <button type="submit" class="btn btn-primary w-100 py-2 fw-bold">Ingresar al Sistema</button>
+                            <button type="submit" class="btn btn-custom btn-login w-100">Ingresar al Sistema</button>
                         </form>
                     </div>
                 </div>
-                
-                <div class="text-center mt-4 text-secondary">
-                    <p class="small">Desarrollado por <strong>Maira Morales</strong> | EVAD SENA 2026</p>
+            </div>
+
+            <!-- Divisor Opcional para Pantallas Grandes -->
+            <div class="col-md-1 d-none d-md-flex align-items-center justify-content-center">
+                <div style="width: 2px; height: 50%; background: rgba(255,255,255,0.2); border-radius: 2px;"></div>
+            </div>
+
+            <!-- Formulario de Registro -->
+            <div class="col-md-6 col-lg-5">
+                <div class="card card-custom h-100">
+                    <div class="card-header register-header p-4 text-center">
+                        <h3 class="mb-0 fw-bold">✨ Crear Cuenta</h3>
+                        <p class="mb-0 mt-2 text-light opacity-75 small">Únete a nuestra plataforma</p>
+                    </div>
+                    <div class="card-body p-4">
+                        <form action="RegistroServlet" method="POST">
+                            <div class="mb-3">
+                                <label for="nombre_reg" class="form-label fw-semibold">Nombre Completo:</label>
+                                <input type="text" class="form-control" id="nombre_reg" name="nombre" required placeholder="Ej. Maira Morales">
+                            </div>
+                            <div class="mb-3">
+                                <label for="correo_reg" class="form-label fw-semibold">Correo Electrónico:</label>
+                                <input type="email" class="form-control" id="correo_reg" name="correo" required placeholder="maira@correo.com">
+                            </div>
+                            <div class="mb-4">
+                                <label for="password_reg" class="form-label fw-semibold">Contraseña:</label>
+                                <input type="password" class="form-control" id="password_reg" name="password" required placeholder="Crea una contraseña segura">
+                            </div>
+                            <button type="submit" class="btn btn-custom btn-register w-100">Registrar Usuario</button>
+                        </form>
+                    </div>
                 </div>
             </div>
+            
         </div>
     </div>
 
+    <div class="floating-credit">
+        <p class="mb-0">Desarrollado por <strong>Maira Morales</strong> | EVAD SENA 2026</p>
+    </div>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Lógica para capturar errores de validación desde el Servlet
+        document.addEventListener("DOMContentLoaded", function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const errorReg = urlParams.get('errorReg');
+            const successReg = urlParams.get('successReg');
+            const errorLogin = urlParams.get('error');
+            const alertContainer = document.querySelector('#alertContainer > div');
+            
+            if (errorReg) {
+                alertContainer.innerHTML = `
+                <div class="alert alert-danger alert-dismissible fade show shadow-sm" role="alert">
+                    <strong>¡Error en el Registro!</strong> ${errorReg}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>`;
+            } else if (successReg) {
+                alertContainer.innerHTML = `
+                <div class="alert alert-success alert-dismissible fade show shadow-sm" role="alert">
+                    <strong>¡Registro Exitoso!</strong> El usuario se guardó en la base de datos correctamente. Puedes iniciar sesión.
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>`;
+            } else if (errorLogin) {
+                alertContainer.innerHTML = `
+                <div class="alert alert-warning alert-dismissible fade show shadow-sm" role="alert">
+                    <strong>¡Credenciales Inválidas!</strong> Revisa tu correo y contraseña.
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>`;
+            }
+        });
+    </script>
 </body>
 </html>
